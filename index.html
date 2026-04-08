@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RCEU 13 MONITORING</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1 class="login-title">RCEU 13 MONITORING</h1>
+      <p class="login-subtitle">Select section and enter password to continue.</p>
+
+      <form id="login-form" class="login-form">
+        <div class="field-group">
+          <label for="login-section">Section</label>
+          <select id="login-section" class="input">
+            <option value="ADMIN">ADMIN</option>
+            <option value="LOGISTICS">LOGISTICS</option>
+            <option value="RADIO">RADIO</option>
+            <option value="TRAINING">TRAINING</option>
+            <option value="RFOCS">RFOCS</option>
+            <option value="OPERATION">OPERATION</option>
+            <option value="FINANCE">FINANCE</option>
+            <option value="RIMS">RIMS</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            class="input"
+            type="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+          />
+          
+        </div>
+
+        <div id="login-error" class="login-error" aria-live="polite"></div>
+
+        <button type="submit" class="btn primary login-button">Enter Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/rceu13-logo.png" alt="RCEU 13 CARAGA" class="sidebar-logo" />
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-target="homepage-section">Homepage</button>
+        <button class="nav-item" data-target="admin-section">ADMIN</button>
+        <button class="nav-item" data-target="logistics-section">LOGISTICS <span class="nav-badge" id="nav-badge-logistics"></span></button>
+        <button class="nav-item" data-target="radio-section">RADIO <span class="nav-badge" id="nav-badge-radio"></span></button>
+        <button class="nav-item" data-target="training-section">TRAINING <span class="nav-badge" id="nav-badge-training"></span></button>
+        <button class="nav-item" data-target="rfocs-section">RFOCS <span class="nav-badge" id="nav-badge-rfocs"></span></button>
+        <button class="nav-item" data-target="operation-section">OPERATION <span class="nav-badge" id="nav-badge-operation"></span></button>
+        <button class="nav-item" data-target="finance-section">FINANCE <span class="nav-badge" id="nav-badge-finance"></span></button>
+        <button class="nav-item" data-target="rims-section">RIMS <span class="nav-badge" id="nav-badge-rims"></span></button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="header-user">
+          <button id="profile-btn" class="profile-btn" type="button">
+            <div class="profile-avatar" id="profile-avatar"></div>
+            <span class="profile-label" id="profile-label">ADMIN</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="new-memo-banner" class="new-memo-banner hidden" aria-live="polite">
+        <span class="new-memo-banner-text"></span>
+        <button type="button" class="new-memo-banner-close" aria-label="Dismiss">×</button>
+      </div>
+
+      <!-- HOMEPAGE -->
+      <section id="homepage-section" class="content-section active">
+        <div class="section-dashboard homepage-dashboard" id="homepage-dashboard">
+          <div class="dashboard-welcome homepage-welcome-modern">
+            <h2 id="homepage-welcome-title">Welcome to RCEU 13 Monitoring</h2>
+            <p id="homepage-welcome-desc">Central dashboard for memorandums and unit monitoring. Use the navigation to manage or view memorandums by section.</p>
+          </div>
+          <div class="homepage-stats-modern">
+            <div class="stat-card stat-card-modern">
+              <span class="stat-value" id="homepage-total-count">0</span>
+              <span class="stat-label" id="homepage-total-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-modern" id="homepage-pending-card">
+              <span class="stat-value" id="homepage-pending-count">0</span>
+              <span class="stat-label" id="homepage-pending-label">Pending (All Sections)</span>
+            </div>
+            <div class="stat-card stat-card-modern" id="homepage-completed-card">
+              <span class="stat-value" id="homepage-completed-count">0</span>
+              <span class="stat-label" id="homepage-completed-label">Complied (All Sections)</span>
+            </div>
+          </div>
+          <div class="homepage-charts-row">
+            <div class="homepage-chart-card">
+              <h4 class="chart-title">Status Overview</h4>
+              <div class="donut-chart-wrap">
+                <div class="donut-chart" id="homepage-donut-chart">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="donut-ring" cx="60" cy="60" r="52" fill="none" stroke-width="14" stroke="rgba(148,163,184,0.2)" />
+                    <circle class="donut-segment donut-pending" id="donut-pending" cx="60" cy="60" r="52" fill="none" stroke-width="14" stroke="#f59e0b" stroke-dasharray="0 327" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                    <circle class="donut-segment donut-completed" id="donut-completed" cx="60" cy="60" r="52" fill="none" stroke-width="14" stroke="#22c55e" stroke-dasharray="0 327" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                    <text x="60" y="58" text-anchor="middle" class="donut-center-text" id="donut-center-value">0</text>
+                    <text x="60" y="72" text-anchor="middle" class="donut-center-label">Total</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <span class="donut-legend-item"><i class="donut-legend-dot pending"></i> Pending</span>
+                <span class="donut-legend-item"><i class="donut-legend-dot completed"></i> Complied</span>
+              </div>
+            </div>
+            <div class="homepage-chart-card homepage-section-chart-card" id="homepage-section-chart-wrap">
+              <h4 class="chart-title">By Section</h4>
+              <div class="bar-chart-wrap" id="homepage-bar-chart"></div>
+            </div>
+          </div>
+          <div class="homepage-section-cards-row" id="homepage-section-cards-wrap">
+            <h4 class="chart-title">Section Summary</h4>
+            <div class="section-cards-grid" id="homepage-section-cards"></div>
+          </div>
+          <div class="homepage-recent-row" id="homepage-recent-wrap">
+            <h4 class="chart-title">Recent Memorandums</h4>
+            <div class="recent-list" id="homepage-recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN SECTION -->
+      <section id="admin-section" class="content-section">
+        <div class="admin-layout">
+          <div class="admin-left">
+            <div class="card">
+              <div class="card-header">
+                <h3>Upload Memorandums </h3>
+                
+              </div>
+              <div class="card-body">
+                <div class="field-group">
+                  <label for="journal-from">From</label>
+                  <input id="journal-from" class="input" type="text" placeholder="e.g. Unit or name" />
+                </div>
+                <div class="field-group">
+                  <label for="journal-for">To</label>
+                  <select id="journal-for" class="input">
+                    <option value="">Select section</option>
+                    <option value="ADMIN">ADMIN</option>
+                    <option value="LOGISTICS">LOGISTICS</option>
+                    <option value="RADIO">RADIO</option>
+                    <option value="TRAINING">TRAINING</option>
+                    <option value="RFOCS">RFOCS</option>
+                    <option value="OPERATION">OPERATION</option>
+                    <option value="FINANCE">FINANCE</option>
+                    <option value="RIMS">RIMS</option>
+                  </select>
+                  <small class="hint">Memorandums will appear in the selected section.</small>
+                </div>
+                <div class="field-group">
+                  <label for="journal-subject">Subject</label>
+                  <input id="journal-subject" class="input" type="text" placeholder="Memorandum subject" />
+                </div>
+                <div class="field-group">
+                  <label for="journal-memo-type">Memo Type</label>
+                  <select id="journal-memo-type" class="input">
+                    <option value="">Select memo type</option>
+                    <option value="For dissemination">For dissemination</option>
+                    <option value="For information">For information</option>
+                    <option value="Conference">Conference</option>
+                    <option value="Request">Request</option>
+                    <option value="Other matters">Other matters</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="journal-unit-type">Source</label>
+                  <select id="journal-unit-type" class="input">
+                    <option value="">Select source</option>
+                    <option value="NHQ">NHQ</option>
+                    <option value="PRO">PRO</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="journal-date">Date</label>
+                  <input id="journal-date" class="input" type="date" />
+                </div>
+
+                <div class="field-group">
+                  <label for="journal-files">Attach Memorandum Files</label>
+                  <input id="journal-files" class="input" type="file" multiple />
+                  <small class="hint">You can attach multiple files in one go (images, PDFs, documents). Stored in this browser only.</small>
+                </div>
+
+                <button id="upload-journal-btn" class="btn primary">Upload  </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-right">
+            <div class="card tall">
+              <div class="card-header space-between">
+                <h3>Memorandums Status</h3>
+                <span class="badge status-badge">Pending / Complied</span>
+              </div>
+              <div class="journal-status-filters">
+                <input id="journal-search" class="input journal-search-input" type="text" placeholder="Search..." />
+                <div class="journal-filter-row">
+                  <select id="filter-from" class="input journal-filter">
+                    <option value="">From: All</option>
+                  </select>
+                  <select id="filter-for" class="input journal-filter">
+                    <option value="">To: All</option>
+                  </select>
+                  <select id="filter-subject" class="input journal-filter">
+                    <option value="">Subject: All</option>
+                  </select>
+                  <select id="filter-memo-type" class="input journal-filter">
+                    <option value="">Memo Type: All</option>
+                  </select>
+                  <select id="filter-unit-type" class="input journal-filter">
+                    <option value="">Source: All</option>
+                  </select>
+                  <input id="filter-date" class="input journal-filter journal-filter-date" type="date" title="Filter by date" />
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="journal-tabs">
+                  <button type="button" class="journal-tab active" data-tab="pending">Pending</button>
+                  <button type="button" class="journal-tab" data-tab="completed">Complied</button>
+                </div>
+                <div id="pending-panel" class="journal-tab-panel active">
+                  <div class="table-wrapper">
+                    <table class="journal-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>File</th>
+                          <th>From</th>
+                          <th>To</th>
+                          <th>Subject</th>
+                          <th>Memo Type</th>
+                          <th>Source</th>
+                          <th>Date</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pending-list"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div id="completed-panel" class="journal-tab-panel">
+                  <div class="table-wrapper">
+                    <table class="journal-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>File</th>
+                          <th>From</th>
+                          <th>To</th>
+                          <th>Subject</th>
+                          <th>Memo Type</th>
+                          <th>Source</th>
+                          <th>Date</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="completed-list"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION MEMORANDUMS -->
+      <section id="logistics-section" class="content-section">
+        <div class="section-dashboard" data-section="logistics">
+          <div class="dashboard-welcome">
+            <h2>Logistics Dashboard</h2>
+            <p>Welcome to your Logistics homepage. Track movement of supplies, equipment, and support.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="logistics-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="logistics" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="logistics-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="logistics" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="logistics-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="logistics">
+          <div class="card-header space-between">
+            <h3>Memorandums Status</h3>
+            <span class="badge status-badge">Pending / Complied</span>
+          </div>
+          <div class="journal-status-filters">
+            <input id="journal-search-logistics" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="logistics" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-logistics" class="input journal-filter section-memo-filter" data-section="logistics"><option value="">From: All</option></select>
+              <select id="filter-subject-logistics" class="input journal-filter section-memo-filter" data-section="logistics"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-logistics" class="input journal-filter section-memo-filter" data-section="logistics"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-logistics" class="input journal-filter section-memo-filter" data-section="logistics"><option value="">Source: All</option></select>
+              <select id="filter-date-logistics" class="input journal-filter section-memo-filter" data-section="logistics"><option value="">Date: All</option></select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="logistics">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="logistics-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="logistics-completed">Complied</button>
+            </div>
+            <div id="logistics-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="logistics-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="logistics-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="logistics-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="radio-section" class="content-section">
+        <div class="section-dashboard" data-section="radio">
+          <div class="dashboard-welcome">
+            <h2>Radio Dashboard</h2>
+            <p>Welcome to your Radio homepage. Monitor radio operations and communications logs.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="radio-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="radio" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="radio-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="radio" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="radio-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="radio">
+          <div class="card-header space-between"><h3>Memorandums Status</h3><span class="badge status-badge">Pending / Complied</span></div>
+          <div class="journal-status-filters">
+            <input id="journal-search-radio" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="radio" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-radio" class="input journal-filter section-memo-filter" data-section="radio"><option value="">From: All</option></select>
+              <select id="filter-subject-radio" class="input journal-filter section-memo-filter" data-section="radio"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-radio" class="input journal-filter section-memo-filter" data-section="radio"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-radio" class="input journal-filter section-memo-filter" data-section="radio"><option value="">Source: All</option></select>
+              <input id="filter-date-radio" class="input journal-filter journal-filter-date section-memo-filter" type="date" title="Filter by date" data-section="radio" />
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="radio">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="radio-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="radio-completed">Complied</button>
+            </div>
+            <div id="radio-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="radio-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="radio-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="radio-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="training-section" class="content-section">
+        <div class="section-dashboard" data-section="training">
+          <div class="dashboard-welcome">
+            <h2>Training Dashboard</h2>
+            <p>Welcome to your Training homepage. Track training schedules, attendance, and records.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="training-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="training" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="training-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="training" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="training-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="training">
+          <div class="card-header space-between"><h3>Memorandums Status</h3><span class="badge status-badge">Pending / Complied</span></div>
+          <div class="journal-status-filters">
+            <input id="journal-search-training" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="training" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-training" class="input journal-filter section-memo-filter" data-section="training"><option value="">From: All</option></select>
+              <select id="filter-subject-training" class="input journal-filter section-memo-filter" data-section="training"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-training" class="input journal-filter section-memo-filter" data-section="training"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-training" class="input journal-filter section-memo-filter" data-section="training"><option value="">Source: All</option></select>
+              <select id="filter-date-training" class="input journal-filter section-memo-filter" data-section="training"><option value="">Date: All</option></select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="training">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="training-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="training-completed">Complied</button>
+            </div>
+            <div id="training-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="training-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="training-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="training-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rfocs-section" class="content-section">
+        <div class="section-dashboard" data-section="rfocs">
+          <div class="dashboard-welcome">
+            <h2>RFOCS Dashboard</h2>
+            <p>Welcome to your RFOCS homepage. RFOCS monitoring overview.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="rfocs-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="rfocs" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="rfocs-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="rfocs" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="rfocs-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="rfocs">
+          <div class="card-header space-between"><h3>Memorandums Status</h3><span class="badge status-badge">Pending / Complied</span></div>
+          <div class="journal-status-filters">
+            <input id="journal-search-rfocs" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="rfocs" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-rfocs" class="input journal-filter section-memo-filter" data-section="rfocs"><option value="">From: All</option></select>
+              <select id="filter-subject-rfocs" class="input journal-filter section-memo-filter" data-section="rfocs"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-rfocs" class="input journal-filter section-memo-filter" data-section="rfocs"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-rfocs" class="input journal-filter section-memo-filter" data-section="rfocs"><option value="">Source: All</option></select>
+              <input id="filter-date-rfocs" class="input journal-filter journal-filter-date section-memo-filter" type="date" title="Filter by date" data-section="rfocs" />
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="rfocs">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="rfocs-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="rfocs-completed">Complied</button>
+            </div>
+            <div id="rfocs-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="rfocs-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="rfocs-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="rfocs-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="operation-section" class="content-section">
+        <div class="section-dashboard" data-section="operation">
+          <div class="dashboard-welcome">
+            <h2>Operation Dashboard</h2>
+            <p>Welcome to your Operation homepage. Operational status, tasking, and mission tracking.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="operation-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="operation" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="operation-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="operation" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="operation-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="operation">
+          <div class="card-header space-between"><h3>Memorandums Status</h3><span class="badge status-badge">Pending / Complied</span></div>
+          <div class="journal-status-filters">
+            <input id="journal-search-operation" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="operation" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-operation" class="input journal-filter section-memo-filter" data-section="operation"><option value="">From: All</option></select>
+              <select id="filter-subject-operation" class="input journal-filter section-memo-filter" data-section="operation"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-operation" class="input journal-filter section-memo-filter" data-section="operation"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-operation" class="input journal-filter section-memo-filter" data-section="operation"><option value="">Source: All</option></select>
+              <input id="filter-date-operation" class="input journal-filter journal-filter-date section-memo-filter" type="date" title="Filter by date" data-section="operation" />
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="operation">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="operation-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="operation-completed">Complied</button>
+            </div>
+            <div id="operation-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="operation-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="operation-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="operation-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="finance-section" class="content-section">
+        <div class="section-dashboard" data-section="finance">
+          <div class="dashboard-welcome">
+            <h2>Finance Dashboard</h2>
+            <p>Welcome to your Finance homepage. Financial monitoring and documentation.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="finance-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="finance" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="finance-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="finance" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="finance-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="finance">
+          <div class="card-header space-between"><h3>Memorandums Status</h3><span class="badge status-badge">Pending / Complied</span></div>
+          <div class="journal-status-filters">
+            <input id="journal-search-finance" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="finance" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-finance" class="input journal-filter section-memo-filter" data-section="finance"><option value="">From: All</option></select>
+              <select id="filter-subject-finance" class="input journal-filter section-memo-filter" data-section="finance"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-finance" class="input journal-filter section-memo-filter" data-section="finance"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-finance" class="input journal-filter section-memo-filter" data-section="finance"><option value="">Source: All</option></select>
+              <input id="filter-date-finance" class="input journal-filter journal-filter-date section-memo-filter" type="date" title="Filter by date" data-section="finance" />
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="finance">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="finance-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="finance-completed">Complied</button>
+            </div>
+            <div id="finance-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="finance-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="finance-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="finance-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rims-section" class="content-section">
+        <div class="section-dashboard" data-section="rims">
+          <div class="dashboard-welcome">
+            <h2>RIMS Dashboard</h2>
+            <p>Welcome to your RIMS homepage. Records and Information Management System.</p>
+          </div>
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="rims-total-count">0</span>
+              <span class="stat-label">Total Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="rims" data-type="pending" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="rims-pending-count">0</span>
+              <span class="stat-label">Pending Memorandums</span>
+            </div>
+            <div class="stat-card stat-card-clickable" data-section="rims" data-type="completed" role="button" tabindex="0" title="Click to view and save list">
+              <span class="stat-value" id="rims-completed-count">0</span>
+              <span class="stat-label">Complied</span>
+            </div>
+          </div>
+        </div>
+        <div class="card tall section-memo-card" data-section="rims">
+          <div class="card-header space-between"><h3>Memorandums Status</h3><span class="badge status-badge">Pending / Complied</span></div>
+          <div class="journal-status-filters">
+            <input id="journal-search-rims" class="input journal-search-input section-memo-search" type="text" placeholder="Search..." data-section="rims" />
+            <div class="journal-filter-row section-filter-row-5">
+              <select id="filter-from-rims" class="input journal-filter section-memo-filter" data-section="rims"><option value="">From: All</option></select>
+              <select id="filter-subject-rims" class="input journal-filter section-memo-filter" data-section="rims"><option value="">Subject: All</option></select>
+              <select id="filter-memo-type-rims" class="input journal-filter section-memo-filter" data-section="rims"><option value="">Memo Type: All</option></select>
+              <select id="filter-unit-type-rims" class="input journal-filter section-memo-filter" data-section="rims"><option value="">Source: All</option></select>
+              <input id="filter-date-rims" class="input journal-filter journal-filter-date section-memo-filter" type="date" title="Filter by date" data-section="rims" />
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="journal-tabs section-memo-tabs" data-section="rims">
+              <button type="button" class="journal-tab active section-memo-tab" data-tab="rims-pending">Pending</button>
+              <button type="button" class="journal-tab section-memo-tab" data-tab="rims-completed">Complied</button>
+            </div>
+            <div id="rims-pending-panel" class="journal-tab-panel active">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="rims-pending-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="rims-completed-panel" class="journal-tab-panel">
+              <div class="table-wrapper">
+                <table class="journal-table journal-table-section">
+                  <thead><tr><th>ID</th><th>File</th><th>From</th><th>Subject</th><th>Memo Type</th><th>Source</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="rims-completed-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
